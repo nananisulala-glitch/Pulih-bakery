@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulih Bakery by Ninis — Homemade &amp; Fresh Every Day</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F0',
+            ivory: '#FFFDF9',
+            dustypink: '#E8B4B8',
+            dustydark: '#D49196',
+            choco: '#4A3022',
+            chocosoft: '#704E3C',
+            caramel: '#C89B6E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 28px -8px rgba(74, 48, 34, 0.10)',
+            card: '0 4px 16px -4px rgba(74, 48, 34, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      background-color: #FFF8F0;
+      color: #4A3022;
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .safe-pb {
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <!-- HEADER ELEGAN -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-dustypink/45 shadow-sm">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-full bg-dustypink/35 border border-dustydark/40 flex items-center justify-center text-choco shrink-0 shadow-inner">
+          <i class="fa-solid fa-bread-slice text-base"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-serif font-bold text-lg sm:text-xl leading-tight text-choco truncate">Pulih Bakery</h1>
+          <p class="text-[10px] sm:text-xs text-chocosoft font-medium tracking-wide truncate">by Ninis • Homemade &amp; Fresh Every Day</p>
+        </div>
+      </div>
+
+      <!-- Tombol Switch Menu / Riwayat -->
+      <div class="flex items-center bg-cream border border-dustypink/60 rounded-full p-1 shrink-0">
+        <button id="tab-btn-menu" onclick="switchMainTab('menu')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-choco text-ivory shadow-sm">
+          Menu
+        </button>
+        <button id="tab-btn-history" onclick="switchMainTab('history')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all text-chocosoft hover:text-choco">
+          Riwayat
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-4 pb-32">
+
+    <!-- ==================== VIEW: MENU & KATALOG ==================== -->
+    <div id="view-menu" class="space-y-4 animate-fade-in">
+
+      <!-- Hero Card -->
+      <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-dustypink/45 via-ivory to-cream border border-dustypink/55 p-5 shadow-soft">
+        <div class="relative z-10 space-y-2.5 max-w-[85%]">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-choco/10 text-choco text-[10px] font-semibold">
+            <i class="fa-solid fa-heart text-dustydark"></i> Homemade &amp; Fresh Every Day
+          </span>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-choco leading-snug">
+            Pesan Kue &amp; Pizza Hangat Langsung dari HP
+          </h2>
+          <p class="text-xs text-chocosoft leading-relaxed">
+            Pilih menu favoritmu, atur varian rasa, lalu klik kirim pesanan otomatis ke WhatsApp kami.
+          </p>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <a href="https://instagram.com/pulihbakery.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ivory border border-dustypink/60 text-choco text-[11px] font-semibold shadow-sm hover:bg-dustypink/20 transition">
+              <i class="fa-brands fa-instagram text-dustydark"></i>
+              <span>@pulihbakery.id</span>
+            </a>
+            <a href="https://wa.me/6289691371087" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[11px] font-semibold shadow-sm hover:bg-emerald-700 transition">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>0896-9137-1087</span>
+            </a>
+          </div>
+        </div>
+        <div class="absolute -right-2 -bottom-3 text-7xl opacity-25 select-none pointer-events-none">
+          🥐
+        </div>
+      </section>
+
+      <!-- Search Input -->
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-chocosoft/60 text-sm"></i>
+        <input
+          id="search-input"
+          type="text"
+          oninput="renderProducts()"
+          placeholder="Cari pizza, bomboloni, brownies, salt bread..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-ivory border border-dustypink/55 text-sm text-choco focus:outline-none focus:border-choco shadow-sm placeholder:text-chocosoft/50"
+        />
+      </div>
+
+      <!-- Navigasi Kategori Horizontal -->
+      <div id="category-bar" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Daftar Menu Grid -->
+      <section id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Generated by JS -->
+      </section>
+    </div>
+
+    <!-- ==================== VIEW: RIWAYAT PESANAN LOKAL ==================== -->
+    <div id="view-history" class="hidden space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-choco">Riwayat Pesanan Saya</h2>
+          <p class="text-[11px] text-chocosoft">Tersimpan otomatis di perangkat ini saja.</p>
+        </div>
+        <button id="btn-clear-history" onclick="clearHistoryPrompt()" class="hidden text-xs font-semibold text-rose-600 hover:underline">
+          Hapus Semua
+        </button>
+      </div>
+      <div id="history-list" class="space-y-3">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-5 border-t border-dustypink/40 text-center space-y-1.5 text-xs text-chocosoft">
+      <p class="font-serif font-bold text-choco text-sm">Pulih Bakery by Ninis</p>
+      <p>Homemade &amp; Fresh Every Day</p>
+      <div class="flex items-center justify-center gap-4 pt-1">
+        <a href="https://instagram.com/pulihbakery.id" target="_blank" rel="noopener noreferrer" class="hover:text-choco transition">
+          <i class="fa-brands fa-instagram mr-1 text-dustydark"></i>@pulihbakery.id
+        </a>
+        <a href="https://wa.me/6289691371087" target="_blank" rel="noopener noreferrer" class="hover:text-choco transition">
+          <i class="fa-brands fa-whatsapp mr-1 text-emerald-600"></i>0896-9137-1087
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== FLOATING BOTTOM BAR KERANJANG ==================== -->
+  <div id="floating-cart-bar" class="fixed bottom-0 left-0 right-0 z-40 px-4 safe-pb pointer-events-none">
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <button onclick="openCartDrawer()" class="w-full bg-choco hover:bg-chocosoft text-ivory rounded-2xl px-4 py-3.5 shadow-xl flex items-center justify-between transition active:scale-[0.98] border border-dustypink/30">
+        <div class="flex items-center gap-3">
+          <div class="relative w-10 h-10 rounded-xl bg-ivory/15 flex items-center justify-center">
+            <i class="fa-solid fa-basket-shopping text-base"></i>
+            <span id="float-cart-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-dustypink text-choco text-[10px] font-bold flex items-center justify-center shadow">0</span>
+          </div>
+          <div class="text-left">
+            <p class="text-[11px] text-ivory/80 leading-tight">Keranjang Belanja</p>
+            <p id="float-cart-total" class="text-sm sm:text-base font-bold leading-tight">Rp0</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs font-semibold bg-dustypink text-choco px-3.5 py-2 rounded-xl">
+          <span>Checkout</span>
+          <i class="fa-solid fa-chevron-right text-[10px]"></i>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER / MODAL KERANJANG & CHECKOUT ==================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-choco/55 backdrop-blur-xs">
+    <div class="bg-ivory w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-dustypink/40 flex items-center justify-between bg-cream/70 shrink-0">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-choco">Keranjang &amp; Checkout</h3>
+          <p class="text-[11px] text-chocosoft">Cek pesananmu lalu kirim ke WhatsApp Pulih Bakery</p>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-ivory border border-dustypink/50 text-choco flex items-center justify-center hover:bg-dustypink/30 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <!-- Daftar Item Keranjang -->
+        <div id="drawer-cart-items" class="space-y-2.5">
+          <!-- Generated by JS -->
+        </div>
+
+        <!-- Form Checkout -->
+        <div id="drawer-checkout-form" class="hidden space-y-3 pt-2 border-t border-dustypink/40">
+          <h4 class="font-serif font-bold text-base text-choco">Data Pemesan</h4>
+
+          <div>
+            <label for="co-name" class="block text-xs font-semibold text-choco mb-1">Nama Pemesan *</label>
+            <input id="co-name" type="text" placeholder="Contoh: Kak Rina" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-dustypink/55 text-sm text-choco focus:outline-none focus:border-choco" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-choco mb-1">Metode Pengambilan *</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="method-pickup" onclick="setOrderMethod('Ambil Sendiri')" class="py-2.5 rounded-xl text-xs font-semibold border transition bg-choco text-ivory border-choco shadow-sm">
+                <i class="fa-solid fa-store mr-1"></i> Ambil Sendiri
+              </button>
+              <button type="button" id="method-delivery" onclick="setOrderMethod('Delivery')" class="py-2.5 rounded-xl text-xs font-semibold border transition bg-cream text-choco border-dustypink/60 hover:bg-dustypink/20">
+                <i class="fa-solid fa-motorcycle mr-1"></i> Delivery
+              </button>
+            </div>
+          </div>
+
+          <div id="co-address-wrap" class="hidden">
+            <label for="co-address" class="block text-xs font-semibold text-choco mb-1">Alamat / Patokan Pengiriman *</label>
+            <textarea id="co-address" rows="2" placeholder="Contoh: Jl. Melati No. 5, dekat Bundaran..." class="w-full px-3.5 py-2 rounded-xl bg-cream border border-dustypink/55 text-sm text-choco focus:outline-none focus:border-choco"></textarea>
+          </div>
+
+          <div>
+            <label for="co-note" class="block text-xs font-semibold text-choco mb-1">Catatan Tambahan (Opsional)</label>
+            <textarea id="co-note" rows="2" placeholder="Contoh: Tolong pisah saus, atau minta kartu ucapan..." class="w-full px-3.5 py-2 rounded-xl bg-cream border border-dustypink/55 text-sm text-choco focus:outline-none focus:border-choco"></textarea>
+          </div>
+
+          <!-- Ringkasan -->
+          <div class="bg-cream rounded-2xl p-3.5 border border-dustypink/50 space-y-1.5">
+            <div class="flex justify-between text-xs text-chocosoft">
+              <span>Jumlah Item</span>
+              <span id="drawer-total-qty" class="font-medium text-choco">0 item</span>
+            </div>
+            <div class="flex justify-between text-xs text-chocosoft">
+              <span>Metode</span>
+              <span id="drawer-method-label" class="font-medium text-choco">Ambil Sendiri</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-choco pt-1.5 border-t border-dustypink/35">
+              <span>Total Harga</span>
+              <span id="drawer-total-price">Rp0</span>
+            </div>
+            <p class="text-[10px] text-chocosoft/80 pt-0.5">*Belum termasuk ongkir jika memilih Delivery.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer Buttons -->
+      <div id="drawer-footer-actions" class="hidden px-5 py-3.5 border-t border-dustypink/40 bg-cream/70 safe-pb space-y-2 shrink-0">
+        <div class="grid grid-cols-5 gap-2">
+          <button onclick="copyOrderText()" class="col-span-2 py-3 rounded-xl bg-ivory border border-dustydark/60 text-choco hover:bg-dustypink/25 text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+            <i class="fa-regular fa-copy"></i>
+            <span>Salin Pesanan</span>
+          </button>
+          <button onclick="sendOrderWA()" class="col-span-3 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-md flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+            <i class="fa-brands fa-whatsapp text-base"></i>
+            <span>Kirim via WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRM MODAL (Pengganti confirm()) ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[130] flex items-center justify-center bg-choco/55 backdrop-blur-xs p-4">
+    <div class="bg-ivory w-full max-w-xs rounded-3xl p-5 shadow-2xl text-center space-y-4 animate-slide-up">
+      <div class="w-12 h-12 mx-auto rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-trash-can"></i>
+      </div>
+      <div>
+        <h3 id="confirm-title" class="font-bold text-choco text-base">Konfirmasi</h3>
+        <p id="confirm-message" class="text-xs text-chocosoft mt-1"></p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-cream border border-dustypink/55 text-xs font-semibold text-choco">Batal</button>
+        <button id="confirm-ok-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-semibold">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== KONFIGURASI TOKO ====================
+    const STORE_WA = '6289691371087';
+    const CART_KEY = 'pulih_bakery_customer_cart_v1';
+    const HISTORY_KEY = 'pulih_bakery_customer_history_v1';
+
+    const CATEGORIES = [
+      'Semua',
+      'Pizza Spesial',
+      'Bomboloni & Donat',
+      'Roti & Pastry',
+      'Cookies & Brownies'
+    ];
+
+    // Daftar Menu Lengkap & Akurat
+    const PRODUCTS = [
+      // Pizza Spesial
+      {
+        id: 'pz-1',
+        name: 'Meat Lovers Pizza',
+        category: 'Pizza Spesial',
+        price: 60000,
+        unit: 'pan',
+        emoji: '🍕',
+        bg: '#FBE5DC',
+        desc: 'Saus bolognese, mozzarella lumer, keju parut, sosis & smoked beef.',
+        variants: []
+      },
+      {
+        id: 'pz-2',
+        name: 'Chicken Pizza',
+        category: 'Pizza Spesial',
+        price: 65000,
+        unit: 'pan',
+        emoji: '🍕',
+        bg: '#FDECE3',
+        desc: 'Ayam, saus bolognese gurih, mozzarella creamy.',
+        variants: []
+      },
+      {
+        id: 'pz-3',
+        name: 'Chicken Mushroom Pizza',
+        category: 'Pizza Spesial',
+        price: 65000,
+        unit: 'pan',
+        emoji: '🍕',
+        bg: '#F9E8DF',
+        desc: 'Ayam, jamur, sentuhan lada hitam aromatik.',
+        variants: []
+      },
+      {
+        id: 'pz-4',
+        name: 'Smoke Beef Bolognese Pizza',
+        category: 'Pizza Spesial',
+        price: 65000,
+        unit: 'pan',
+        emoji: '🍕',
+        bg: '#FBE4DB',
+        desc: 'Saus bolognese khas & potongan smoked beef juicy.',
+        variants: []
+      },
+      {
+        id: 'pz-5',
+        name: 'Fully Cheezy Pizza',
+        category: 'Pizza Spesial',
+        price: 60000,
+        unit: 'pan',
+        emoji: '🧀',
+        bg: '#FDF3DA',
+        desc: 'Saus tomat dengan mozzarella full melimpah.',
+        variants: []
+      },
+      {
+        id: 'pz-6',
+        name: 'Beef Mushroom Blackpepper Pizza',
+        category: 'Pizza Spesial',
+        price: 65000,
+        unit: 'pan',
+        emoji: '🍕',
+        bg: '#F5E4DC',
+        desc: 'Daging sapi, mozzarella, jamur lada hitam pedas ringan.',
+        variants: []
+      },
+      {
+        id: 'pz-7',
+        name: 'Corn Cheezy Pizza (Vegetarian)',
+        category: 'Pizza Spesial',
+        price: 60000,
+        unit: 'pan',
+        emoji: '🌽',
+        bg: '#FCF4DF',
+        desc: 'Jagung manis & lelehan mozzarella ringan creamy.',
+        variants: []
+      },
+      // Bomboloni & Donat
+      {
+        id: 'bd-1',
+        name: 'Bomboloni Creamy',
+        category: 'Bomboloni & Donat',
+        price: 12000,
+        unit: 'pcs',
+        emoji: '🍩',
+        bg: '#FCE8E8',
+        desc: 'Donat empuk tanpa lubang dengan isian krim lumer melimpah.',
+        variants: [
+          { label: 'Labu Kuning', price: 12000 },
+          { label: 'Cokelat', price: 12000 },
+          { label: 'Vanila', price: 12000 },
+          { label: 'Strawberry', price: 12000 },
+          { label: 'Matcha', price: 12000 }
+        ]
+      },
+      {
+        id: 'bd-2',
+        name: 'Donat Box isi 6',
+        category: 'Bomboloni & Donat',
+        price: 60000,
+        unit: 'box',
+        emoji: '🥯',
+        bg: '#F9EFE4',
+        desc: 'Isi 6 donat lembut dengan aneka topping favorit.',
+        variants: []
+      },
+      // Roti & Pastry
+      {
+        id: 'rp-1',
+        name: 'Bunbun Mini Bread Box isi 10',
+        category: 'Roti & Pastry',
+        price: 30000,
+        unit: 'box',
+        emoji: '🍞',
+        bg: '#FDF3E7',
+        desc: 'Roti mini lembut aneka rasa (Rp3.000/pcs, isi 10 pcs per box).',
+        variants: []
+      },
+      {
+        id: 'rp-2',
+        name: 'Paris-Brest',
+        category: 'Roti & Pastry',
+        price: 10000,
+        unit: 'pcs',
+        emoji: '🥐',
+        bg: '#F7E7DA',
+        desc: 'Pastry berbentuk cincin dengan krim lembut di dalam.',
+        variants: []
+      },
+      {
+        id: 'rp-3',
+        name: 'Eclair',
+        category: 'Roti & Pastry',
+        price: 8000,
+        unit: 'pcs',
+        emoji: '🥖',
+        bg: '#F8E6E0',
+        desc: 'Choux memanjang isi vla lembut dengan lapisan cokelat.',
+        variants: []
+      },
+      {
+        id: 'rp-4',
+        name: 'Salt Bread',
+        category: 'Roti & Pastry',
+        price: 20000,
+        unit: 'pcs',
+        emoji: '🧈',
+        bg: '#FAF2E1',
+        desc: 'Roti mentega gurih dengan bagian bawah renyah dan dalam lembut.',
+        variants: [
+          { label: 'Original', price: 20000 },
+          { label: 'Varian Lain', price: 25000 }
+        ]
+      },
+      {
+        id: 'rp-5',
+        name: 'Choux au Craqueline',
+        category: 'Roti & Pastry',
+        price: 10000,
+        unit: 'pcs',
+        emoji: '🧁',
+        bg: '#FCECE6',
+        desc: 'Kue sus renyah berlapis craquelin tipis dengan krim dingin.',
+        variants: []
+      },
+      // Cookies & Brownies
+      {
+        id: 'cb-1',
+        name: 'Fudgy Brownies',
+        category: 'Cookies & Brownies',
+        price: 70000,
+        unit: 'box',
+        emoji: '🍫',
+        bg: '#EFE1DC',
+        desc: 'Brownies cokelat pekat dengan shiny crust & tekstur fudgy.',
+        variants: []
+      },
+      {
+        id: 'cb-2',
+        name: 'Lekker Holland 20x10 cm',
+        category: 'Cookies & Brownies',
+        price: 60000,
+        unit: 'box',
+        emoji: '🍰',
+        bg: '#FAF0DC',
+        desc: 'Kue butter khas Belanda ukuran 20x10 cm yang wangi & lembut.',
+        variants: []
+      },
+      {
+        id: 'cb-3',
+        name: 'Soft Cookies',
+        category: 'Cookies & Brownies',
+        price: 15000,
+        unit: 'pcs',
+        emoji: '🍪',
+        bg: '#F6E8D8',
+        desc: 'Cookies tebal lembut di dalam dengan pinggiran renyah.',
+        variants: [
+          { label: 'Original / Dark Choco', price: 15000 },
+          { label: 'Varian Lain', price: 18000 }
+        ]
+      },
+      {
+        id: 'cb-4',
+        name: 'Pie Brownies',
+        category: 'Cookies & Brownies',
+        price: 8000,
+        unit: 'pcs',
+        emoji: '🥧',
+        bg: '#F2E2DB',
+        desc: 'Kulit pie renyah dengan isian fudgy brownies cokelat.',
+        variants: []
+      }
+    ];
+
+    // ==================== STATE ====================
+    let activeCategory = 'Semua';
+    let selectedVariants = {}; // { [productId]: variantIndex }
+    let cart = loadStorage(CART_KEY, []);
+    let historyOrders = loadStorage(HISTORY_KEY, []);
+    let orderMethod = 'Ambil Sendiri';
+    let confirmCallback = null;
+
+    // ==================== HELPERS ====================
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        console.error('Gagal menyimpan data lokal:', e);
+      }
+    }
+
+    function formatRp(num) {
+      return 'Rp' + (Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-choco' : 'bg-emerald-600';
+      const icon = type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+      el.className = `${color} text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2 animate-slide-up`;
+      el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    function openConfirmModal(title, message, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    // ==================== MAIN TABS (MENU / RIWAYAT) ====================
+    function switchMainTab(tab) {
+      const isMenu = tab === 'menu';
+      document.getElementById('view-menu').classList.toggle('hidden', !isMenu);
+      document.getElementById('view-history').classList.toggle('hidden', isMenu);
+
+      document.getElementById('tab-btn-menu').className = isMenu
+        ? 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-choco text-ivory shadow-sm'
+        : 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all text-chocosoft hover:text-choco';
+
+      document.getElementById('tab-btn-history').className = !isMenu
+        ? 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-choco text-ivory shadow-sm'
+        : 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all text-chocosoft hover:text-choco';
+
+      if (!isMenu) renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== KATEGORI & PRODUK ====================
+    function renderCategories() {
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition shrink-0 ${
+              active
+                ? 'bg-choco text-ivory shadow-sm'
+                : 'bg-ivory border border-dustypink/55 text-chocosoft hover:bg-dustypink/25'
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function selectVariant(productId, idx) {
+      selectedVariants[productId] = idx;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-ivory border border-dustypink/45 rounded-2xl p-8 text-center text-sm text-chocosoft">
+            Menu tidak ditemukan. Coba kata kunci lain ya 🧁
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const hasVariants = p.variants && p.variants.length > 0;
+        const vIdx = selectedVariants[p.id] || 0;
+        const activePrice = hasVariants ? p.variants[vIdx].price : p.price;
+
+        const variantsHtml = hasVariants
+          ? `
+            <div class="mt-2.5 space-y-1">
+              <p class="text-[10px] font-semibold text-chocosoft">Pilih Varian:</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${p.variants.map((v, i) => `
+                  <button
+                    type="button"
+                    onclick="selectVariant('${p.id}', ${i})"
+                    class="px-2.5 py-1 rounded-full text-[10px] font-semibold border transition ${
+                      i === vIdx
+                        ? 'bg-choco text-ivory border-choco shadow-sm'
+                        : 'bg-cream text-choco border-dustypink/60 hover:bg-dustypink/25'
+                    }">
+                    ${v.label}${v.price !== p.price ? ` (${formatRp(v.price)})` : ''}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="bg-ivory border border-dustypink/50 rounded-2xl p-3.5 shadow-card flex flex-col justify-between gap-3">
+            <div class="flex gap-3">
+              <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shrink-0 border border-dustypink/35" style="background-color:${p.bg}">
+                ${p.emoji}
+              </div>
+              <div class="flex-1 min-w-0">
+                <span class="inline-block text-[9px] font-semibold uppercase tracking-wider text-dustydark">${p.category}</span>
+                <h3 class="font-serif font-bold text-sm sm:text-base text-choco leading-snug">${p.name}</h3>
+                <p class="text-[11px] text-chocosoft leading-relaxed mt-0.5">${p.desc}</p>
+              </div>
+            </div>
+
+            ${variantsHtml}
+
+            <div class="flex items-center justify-between pt-2 border-t border-dustypink/30">
+              <div>
+                <p class="text-sm font-bold text-choco leading-none">${formatRp(activePrice)}</p>
+                <p class="text-[10px] text-chocosoft mt-0.5">per ${p.unit}</p>
+              </div>
+              <button
+                type="button"
+                onclick="addToCart('${p.id}')"
+                class="px-3.5 py-2 rounded-xl bg-dustypink/45 hover:bg-choco hover:text-ivory text-choco text-xs font-semibold transition active:scale-[0.96] flex items-center gap-1.5">
+                <i class="fa-solid fa-plus text-[10px]"></i>
+                <span>Tambah</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== KERANJANG ====================
+    function addToCart(productId) {
+      const p = PRODUCTS.find(x => x.id === productId);
+      if (!p) return;
+
+      const hasVariants = p.variants && p.variants.length > 0;
+      const vIdx = selectedVariants[p.id] || 0;
+      const variantLabel = hasVariants ? p.variants[vIdx].label : '';
+      const unitPrice = hasVariants ? p.variants[vIdx].price : p.price;
+
+      const existing = cart.find(i => i.productId === p.id && i.variant === variantLabel);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: 'item_' + Date.now() + '_' + Math.random().toString(16).slice(2, 6),
+          productId: p.id,
+          name: p.name,
+          emoji: p.emoji,
+          variant: variantLabel,
+          unit: p.unit,
+          price: unitPrice,
+          qty: 1
+        });
+      }
+
+      saveStorage(CART_KEY, cart);
+      updateFloatingCart();
+      showToast(`${p.name}${variantLabel ? ` (${variantLabel})` : ''} ditambahkan!`);
+    }
+
+    function updateFloatingCart() {
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      document.getElementById('float-cart-count').textContent = totalQty;
+      document.getElementById('float-cart-total').textContent = formatRp(totalPrice);
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderCartDrawer() {
+      const list = document.getElementById('drawer-cart-items');
+      const form = document.getElementById('drawer-checkout-form');
+      const footer = document.getElementById('drawer-footer-actions');
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="bg-cream border border-dustypink/45 rounded-2xl p-8 text-center space-y-2">
+            <div class="text-5xl">🧺</div>
+            <p class="font-semibold text-sm text-choco">Keranjangmu masih kosong</p>
+            <p class="text-xs text-chocosoft">Yuk pilih kue atau pizza favoritmu dulu!</p>
+          </div>
+        `;
+        form.classList.add('hidden');
+        footer.classList.add('hidden');
+        return;
+      }
+
+      form.classList.remove('hidden');
+      footer.classList.remove('hidden');
+
+      list.innerHTML = cart.map(item => `
+        <div class="bg-cream/80 border border-dustypink/45 rounded-2xl p-3 flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-ivory border border-dustypink/35 flex items-center justify-center text-2xl shrink-0">
+            ${item.emoji}
+          </div>
+          <div class="flex-1 min-w-0">
+            <h5 class="font-semibold text-xs sm:text-sm text-choco truncate">${item.name}</h5>
+            ${item.variant ? `<p class="text-[11px] font-medium text-dustydark">${item.variant}</p>` : ''}
+            <p class="text-xs font-bold text-choco mt-0.5">${formatRp(item.price * item.qty)}</p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            <button onclick="removeCartItem('${item.id}')" class="text-rose-500 hover:text-rose-700 text-xs" title="Hapus item">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+            <div class="flex items-center bg-ivory border border-dustypink/55 rounded-lg">
+              <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 text-xs font-bold text-choco hover:bg-dustypink/20 rounded-l-lg">-</button>
+              <span class="w-6 text-center text-xs font-semibold text-choco">${item.qty}</span>
+              <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 text-xs font-bold text-choco hover:bg-dustypink/20 rounded-r-lg">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      document.getElementById('drawer-total-qty').textContent = `${totalQty} item`;
+      document.getElementById('drawer-total-price').textContent = formatRp(totalPrice);
+      document.getElementById('drawer-method-label').textContent = orderMethod;
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveStorage(CART_KEY, cart);
+      updateFloatingCart();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveStorage(CART_KEY, cart);
+      updateFloatingCart();
+      renderCartDrawer();
+    }
+
+    function setOrderMethod(method) {
+      orderMethod = method;
+      const isPickup = method === 'Ambil Sendiri';
+      document.getElementById('method-pickup').className = isPickup
+        ? 'py-2.5 rounded-xl text-xs font-semibold border transition bg-choco text-ivory border-choco shadow-sm'
+        : 'py-2.5 rounded-xl text-xs font-semibold border transition bg-cream text-choco border-dustypink/60 hover:bg-dustypink/20';
+      document.getElementById('method-delivery').className = !isPickup
+        ? 'py-2.5 rounded-xl text-xs font-semibold border transition bg-choco text-ivory border-choco shadow-sm'
+        : 'py-2.5 rounded-xl text-xs font-semibold border transition bg-cream text-choco border-dustypink/60 hover:bg-dustypink/20';
+
+      document.getElementById('co-address-wrap').classList.toggle('hidden', isPickup);
+      document.getElementById('drawer-method-label').textContent = method;
+    }
+
+    function buildOrderMessage(orderCode) {
+      const name = (document.getElementById('co-name').value || '').trim();
+      const address = (document.getElementById('co-address').value || '').trim();
+      const note = (document.getElementById('co-note').value || '').trim();
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      let text = `Halo *Pulih Bakery by Ninis*! Saya mau pesan:\n`;
+      if (orderCode) text += `Kode Pesanan: *${orderCode}*\n`;
+      text += `----------------------------\n`;
+      cart.forEach((item, idx) => {
+        text += `${idx + 1}. ${item.name}${item.variant ? ` (${item.variant})` : ''} x${item.qty} = ${formatRp(item.price * item.qty)}\n`;
+      });
+      text += `----------------------------\n`;
+      text += `*Total: ${formatRp(total)}*\n\n`;
+      text += `Nama: ${name || '-'}\n`;
+      text += `Metode: ${orderMethod}\n`;
+      if (orderMethod === 'Delivery') {
+        text += `Alamat/Patokan: ${address || '-'}\n`;
+      }
+      if (note) {
+        text += `Catatan: ${note}\n`;
+      }
+      text += `\nTerima kasih!`;
+      return text;
+    }
+
+    function copyOrderText() {
+      if (cart.length === 0) return;
+      const text = buildOrderMessage('');
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Rincian pesanan berhasil disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin teks pesanan', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function sendOrderWA() {
+      const name = (document.getElementById('co-name').value || '').trim();
+      const address = (document.getElementById('co-address').value || '').trim();
+
+      if (!name) {
+        showToast('Mohon isi Nama Pemesan dulu ya!', 'error');
+        document.getElementById('co-name').focus();
+        return;
+      }
+      if (orderMethod === 'Delivery' && !address) {
+        showToast('Mohon isi Alamat / Patokan pengiriman!', 'error');
+        document.getElementById('co-address').focus();
+        return;
+      }
+
+      const orderCode = 'PB-' + Date.now().toString().slice(-5);
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const msg = buildOrderMessage(orderCode);
+
+      // Simpan ke Riwayat Pesanan lokal pembeli
+      historyOrders.unshift({
+        id: orderCode,
+        date: new Date().toLocaleString('id-ID'),
+        name,
+        method: orderMethod,
+        address: orderMethod === 'Delivery' ? address : '-',
+        note: (document.getElementById('co-note').value || '').trim(),
+        items: JSON.parse(JSON.stringify(cart)),
+        total
+      });
+      saveStorage(HISTORY_KEY, historyOrders);
+
+      // Buka WhatsApp
+      const waUrl = `https://wa.me/${STORE_WA}?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, '_blank');
+
+      // Kosongkan keranjang setelah kirim
+      cart = [];
+      saveStorage(CART_KEY, cart);
+      updateFloatingCart();
+      closeCartDrawer();
+      showToast('Pesanan disimpan & membuka WhatsApp!');
+      switchMainTab('history');
+    }
+
+    // ==================== RIWAYAT PESANAN LOKAL ====================
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      const clearBtn = document.getElementById('btn-clear-history');
+
+      if (historyOrders.length === 0) {
+        clearBtn.classList.add('hidden');
+        list.innerHTML = `
+          <div class="bg-ivory border border-dustypink/45 rounded-2xl p-8 text-center space-y-2 shadow-card">
+            <div class="text-4xl">🧾</div>
+            <p class="font-semibold text-sm text-choco">Belum ada riwayat pesanan</p>
+            <p class="text-xs text-chocosoft">Pesanan yang kamu kirim lewat WhatsApp akan otomatis tercatat di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      list.innerHTML = historyOrders.map(o => `
+        <article class="bg-ivory border border-dustypink/50 rounded-2xl p-4 shadow-card space-y-2.5">
+          <div class="flex items-start justify-between border-b border-dustypink/30 pb-2">
+            <div>
+              <p class="font-bold text-xs text-choco">${o.id} • ${o.name}</p>
+              <p class="text-[10px] text-chocosoft">${o.date}</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700">${o.method}</span>
+          </div>
+          <div class="text-xs text-chocosoft space-y-1">
+            ${o.items.map(i => `<div class="flex justify-between"><span>• ${i.name}${i.variant ? ` (${i.variant})` : ''} x${i.qty}</span><span class="font-medium text-choco">${formatRp(i.price * i.qty)}</span></div>`).join('')}
+          </div>
+          ${o.note ? `<p class="text-[11px] italic text-chocosoft bg-cream rounded-lg px-2.5 py-1.5">Catatan: ${o.note}</p>` : ''}
+          <div class="flex items-center justify-between pt-1.5 border-t border-dustypink/25">
+            <span class="text-xs text-chocosoft">Total Pesanan</span>
+            <span class="font-bold text-sm text-choco">${formatRp(o.total)}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function clearHistoryPrompt() {
+      openConfirmModal('Hapus Riwayat?', 'Semua riwayat pesanan lokal di perangkat ini akan dihapus.', () => {
+        historyOrders = [];
+        saveStorage(HISTORY_KEY, historyOrders);
+        renderHistory();
+        showToast('Riwayat pesanan dihapus', 'info');
+      });
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderProducts();
+      updateFloatingCart();
+    });
+  </script>
+</body>
+</html>
